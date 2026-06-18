@@ -739,10 +739,10 @@ body {
 /* Video Section */
 .video-container {
     width: 100%;
-    max-width: 800px;
+    max-width: 1000px;
     padding: 1rem;
     border-radius: 24px;
-    margin-bottom: 2rem;
+    margin-bottom: 4rem;
 }
 
 .video-placeholder {
@@ -760,7 +760,7 @@ body {
 
 .video-explanation {
     width: 100%;
-    max-width: 800px;
+    max-width: 1000px;
     padding: 2rem;
     border-radius: 24px;
 }
@@ -1317,12 +1317,12 @@ body {
     .algo-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .algo-steps {
         flex-direction: column;
         gap: 2rem;
     }
-    
+
     .algo-filtering {
         align-self: flex-start;
     }

@@ -54,7 +54,7 @@
                         </p>
                         <div class="hero-action" style="margin-top: 1rem;">
                             <a href="https://drs-recommend-service-405087545852.asia-northeast3.run.app/"
-                                target="_blank" class="btn btn-primary"
+                                target="_blank" rel="noopener noreferrer" class="btn btn-primary"
                                 style="padding: 1rem 2rem; font-size: 1.1rem; border-radius: 30px;">
                                 <i class="fa-solid fa-paper-plane"></i> DRS 서비스 바로가기
                             </a>
@@ -330,9 +330,11 @@
 
                 <div class="links-section" style="margin-top: 2rem;">
                     <a href="https://drs-recommend-service-405087545852.asia-northeast3.run.app/" target="_blank"
-                        class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Try Demo</a>
+                        rel="noopener noreferrer" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Try
+                        Demo</a>
                     <a href="https://github.com/chomyeongjin/DRS_Recommend.git" target="_blank"
-                        class="btn btn-secondary"><i class="fa-brands fa-github"></i> Source Code</a>
+                        rel="noopener noreferrer" class="btn btn-secondary"><i class="fa-brands fa-github"></i> Source
+                        Code</a>
                 </div>
             </section>
 
@@ -345,8 +347,9 @@
                 <div class="team-grid">
                     <!-- Member 1 -->
                     <div class="team-card glass-panel">
-                        <div class="member-photo placeholder-img circular">
-                            <i class="fa-solid fa-user"></i>
+                        <div class="member-photo circular" style="overflow: hidden;">
+                            <img src="sources/jh_profile.jpeg" alt="강지호 프로필"
+                                onerror="this.src='https://via.placeholder.com/120/1a1a24/ffffff?text=강지호';">
                         </div>
                         <h2 class="member-name">강지호</h2>
                         <h4 class="member-role">Backend</h4>
@@ -354,7 +357,8 @@
                             홍익대학교 컴퓨터공학과
                         </p>
                         <div class="member-links">
-                            <a href="#" class="icon-link" target="_blank"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://github.com/jihodoo" class="icon-link" target="_blank"
+                                rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
                         </div>
                     </div>
 
@@ -370,7 +374,8 @@
                             홍익대학교 도예·유리과 / 컴퓨터공학과
                         </p>
                         <div class="member-links">
-                            <a href="https://github.com/chomyeongjin" class="icon-link" target="_blank"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://github.com/chomyeongjin" class="icon-link" target="_blank"
+                                rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
                         </div>
                     </div>
                 </div>
@@ -384,12 +389,10 @@
                 </div>
 
                 <div class="video-container glass-panel">
-                    <div class="video-placeholder">
-                        <i class="fa-brands fa-youtube"
-                            style="font-size: 4rem; color: #ff0000; margin-bottom: 1rem;"></i>
-                        <p>Video Placeholder (16:9)</p>
-                        <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">Youtube iframe 또는 비디오 태그 삽입 공간</p>
-                    </div>
+                    <iframe src="https://drive.google.com/file/d/1Y7pdUyQ06gBOn8IAisMS-nYbjqGHcufx/preview" width="100%"
+                        style="aspect-ratio: 16 / 9; border: none; border-radius: 16px;" allow="autoplay"
+                        allowfullscreen>
+                    </iframe>
                 </div>
 
             </section>
