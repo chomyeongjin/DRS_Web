@@ -1,2 +1,3 @@
 # DRS_Web
-drs 소개 웹페이지
+Introducing DRS Survice!
+Go to https://drs-recommend-service-405087545852.asia-northeast3.run.app/ 💡
