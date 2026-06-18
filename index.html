@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing Stocks</title>
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Top Header & Navigation -->
+        <header class="top-header">
+            <h1 class="top-title">Drawing Stocks</h1>
+            <nav class="navbar">
+                <div class="nav-links">
+                    <button class="nav-item active" data-target="home">Home</button>
+                    <button class="nav-item" data-target="intro">Introduction <i class="fa-solid fa-play"
+                            style="font-size: 0.7em; margin-left: 4px;"></i></button>
+                    <button class="nav-item" data-target="team">Team Members</button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Section 1: Home (Project Overview) -->
+            <section id="home" class="content-section active fade-in">
+
+                <!-- Hero Banner -->
+                <div class="hero-banner">
+                    <div class="hero-text">
+                        <span class="badge"><i class="fa-solid fa-sparkles"></i> 차트 기반 주식 서비스</span>
+                        <h2 class="hero-main-title">
+                            머릿속의 차트,<br>
+                            이제 직접 <span class="highlight">그려서</span> 찾으세요
+                        </h2>
+                        <p class="hero-subtitle">
+                            재무제표와 기업 분석이 <strong>'어떤'</strong> 주식을 살지 알려준다면,<br>
+                            차트 분석은 <strong>'언제'</strong> 사고 팔아야 할지 정확한 타이밍을 알려줍니다.
+                        </p>
+                        <div class="hero-action" style="margin-top: 1rem;">
+                            <a href="https://drs-recommend-service-405087545852.asia-northeast3.run.app/"
+                                target="_blank" class="btn btn-primary"
+                                style="padding: 1rem 2rem; font-size: 1.1rem; border-radius: 30px;">
+                                <i class="fa-solid fa-paper-plane"></i> DRS 서비스 바로가기
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-interactive">
+                        <div class="sketch-card glass-panel-light">
+                            <div class="sketch-header">
+                                <span class="sketch-title"><i class="fa-solid fa-pen-fancy"></i> 예상 차트 그리기</span>
+                                <button id="clearSketchBtn" class="btn-icon" title="지우기"><i
+                                        class="fa-solid fa-rotate-right"></i></button>
+                            </div>
+                            <div class="canvas-container">
+                                <canvas id="sketchPad" width="360" height="240"></canvas>
+                                <div class="canvas-placeholder" id="canvasPlaceholder">마우스로 클릭하고 드래그하여 그려보세요</div>
+                            </div>
+                            <div class="sketch-footer">
+                                <button id="searchSketchBtn" class="btn btn-primary w-100">
+                                    <i class="fa-solid fa-magnifying-glass"></i> 유사 차트 검색
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation for Landing Page -->
+                <div class="landing-nav">
+                    <button class="nav-pill"
+                        onclick="document.getElementById('section-features').scrollIntoView({behavior: 'smooth', block: 'start'})"><i
+                            class="fa-solid fa-star"></i> 주요 기능</button>
+                    <button class="nav-pill"
+                        onclick="document.getElementById('section-background').scrollIntoView({behavior: 'smooth', block: 'start'})"><i
+                            class="fa-solid fa-lightbulb"></i> 제작 배경</button>
+                    <button class="nav-pill"
+                        onclick="document.getElementById('section-usage').scrollIntoView({behavior: 'smooth', block: 'start'})"><i
+                            class="fa-solid fa-users"></i> 활용 방안</button>
+                    <button class="nav-pill"
+                        onclick="document.getElementById('section-algorithm').scrollIntoView({behavior: 'smooth', block: 'start'})"><i
+                            class="fa-solid fa-microchip"></i> 알고리즘</button>
+                </div>
+
+                <div class="landing-content">
+                    <!-- 1. 기능 소개 -->
+                    <div id="section-features" class="landing-block">
+                        <div class="gallery-section">
+                            <h2 class="section-title">[Features]</h2>
+                            <div class="feature-grid">
+                                <div class="feature-item">
+                                    <div class="feature-image">
+                                        <!-- User should place feature1.png here -->
+                                        <img src="sources/feature1.png" alt="기능 1 이미지">
+                                    </div>
+                                    <div class="feature-text">
+                                        <h3>기능 1.</h3>
+                                        <p>사용자가 원하는 주가 패턴을 직접 스케치하면,<br>이를 분석하여 유사한 흐름을 가진 종목을 검색해주는 기능</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-image">
+                                        <!-- User should place feature2.png here -->
+                                        <img src="sources/feature2.png" alt="기능 2 이미지">
+                                    </div>
+                                    <div class="feature-text">
+                                        <h3>기능 2.</h3>
+                                        <p>머신러닝 모델이 주식 종목의 차트와 기술적 지표를 학습하여,<br>단기 상승 모멘텀이 기대되는 종목을 자동으로 추천하는 기능</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. 제작 배경 -->
+                    <div id="section-background" class="landing-block">
+                        <h2 class="section-title">[Background]</h2>
+                        <div class="background-container">
+                            <div class="background-top">
+                                <!-- Left: Personas -->
+                                <div class="bg-personas">
+                                    <div class="bg-persona">
+                                        <div class="persona-info">
+                                            <div class="persona-icon">🙍‍♀️</div>
+                                            <div class="persona-label">주식이 처음</div>
+                                        </div>
+                                        <div class="speech-bubble">
+                                            <strong>Prob:</strong><br>
+                                            언제 사야하는지, 만약 샀다면 제대로 산건지에 대한 <br>지식이 없음...
+                                        </div>
+                                    </div>
+                                    <div class="bg-persona">
+                                        <div class="persona-info">
+                                            <div class="persona-icon">🙍‍♂️</div>
+                                            <div class="persona-label">차트기반<br>트레이딩</div>
+                                        </div>
+                                        <div class="speech-bubble">
+                                            <strong>Prob:</strong><br>
+                                            매주 주말마다 몇시간씩 원하는 차트를 가진<br>주식 종목을 찾아야함
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Center: Arrow -->
+                                <div class="bg-arrow">
+                                    <i class="fa-solid fa-arrow-right-long"></i>
+                                </div>
+
+                                <!-- Right: Questions -->
+                                <div class="bg-questions">
+                                    <p>1. <strong>보조지표를 몰라도,</strong><br>&nbsp;&nbsp;&nbsp;직관적인 형태만으로 흐름을 파악할 순 없을까?</p>
+                                    <p>2. <strong>매번 모든 종목의 주식 차트를 보지 않고</strong><br>&nbsp;&nbsp;&nbsp;시간을 절약하며 투자를 할 순
+                                        없을까?</p>
+                                    <p>3. <strong>넘쳐나는 정보 속에서도,</strong><br>&nbsp;&nbsp;&nbsp;초보자도 쉽게 주식을 할 수 있는 방법은
+                                        없을까?</p>
+                                </div>
+                            </div>
+
+                            <!-- Bottom: Solution -->
+                            <div class="bg-solution">
+                                <h3>Solution:</h3>
+                                <p>가장 직관적인 언어인 <span class="highlight-text">차트</span>를 활용하자</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. 활용 방안 -->
+                    <div id="section-usage" class="landing-block">
+                        <h2 class="section-title">[How to Use]</h2>
+                        <div class="usage-container">
+
+                            <!-- Persona 1: Value Investor -->
+                            <div class="usage-persona-block">
+                                <div class="usage-header">
+                                    <div class="usage-icon">🕵️‍♂️</div>
+                                    <h3 class="usage-title">가치 투자자</h3>
+                                </div>
+                                <div class="usage-steps">
+                                    <div class="usage-step">
+                                        <div class="usage-image">
+                                            <img src="sources/usage_value1.png" alt="가치투자자 Step 1"
+                                                onerror="this.src='https://via.placeholder.com/600x300/1a1a24/ffffff?text=가치투자자+Step1';">
+                                        </div>
+                                        <div class="usage-desc">
+                                            <div class="step-label">step 1.</div>
+                                            <p>사용자가 스케치 화면에 푹 꺼졌다가 바닥을 길게 기어가는 선<br>(= 이전에는 가격이 높았지만 현재는 많이 떨어져 있는 차트)을
+                                                검색</p>
+                                        </div>
+                                    </div>
+                                    <div class="usage-step">
+                                        <div class="usage-image">
+                                            <img src="sources/usage_value2.png" alt="가치투자자 Step 2"
+                                                onerror="this.src='https://via.placeholder.com/600x300/1a1a24/ffffff?text=가치투자자+Step2';">
+                                        </div>
+                                        <div class="usage-desc">
+                                            <div class="step-label">step 2.</div>
+                                            <p>사용자는 추려진 종목들만 재무제표, 기업분석</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="usage-summary">
+                                    💡 수고로움을 덜어주는 1차 필터링 도구
+                                </div>
+                            </div>
+
+                            <hr class="usage-divider">
+
+                            <!-- Persona 2: Beginner Investor -->
+                            <div class="usage-persona-block">
+                                <div class="usage-header">
+                                    <div class="usage-icon">🧒</div>
+                                    <h3 class="usage-title">초보 투자자</h3>
+                                </div>
+                                <div class="usage-steps">
+                                    <div class="usage-step">
+                                        <div class="usage-image">
+                                            <img src="sources/usage_beginner1.png" alt="초보투자자 Step 1"
+                                                onerror="this.src='https://via.placeholder.com/600x300/1a1a24/ffffff?text=초보투자자+Step1';">
+                                        </div>
+                                        <div class="usage-desc">
+                                            <div class="step-label">1.</div>
+                                            <p>초보자는 추천된 종목의 이유와 차트를 보면서<br>어떤 모양의 차트가 상승할 확률이 높은지 시각적으로 익힐 수 있음</p>
+                                        </div>
+                                    </div>
+                                    <div class="usage-step">
+                                        <div class="usage-image">
+                                            <img src="sources/usage_beginner2.png" alt="초보투자자 Step 2"
+                                                onerror="this.src='https://via.placeholder.com/600x300/1a1a24/ffffff?text=초보투자자+Step2';">
+                                        </div>
+                                        <div class="usage-desc">
+                                            <div class="step-label">2.</div>
+                                            <p>자신이 직접 스케치해 보면서 과거에 비슷한 모양이었던 주식들이<br>이후에 어떻게 움직였는지 결과를 눈으로 확인하며 시장의 흐름을
+                                                학습할 수 있음</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="usage-summary">
+                                    💡 주식을 시각적으로 배우고 쉽게 접근 할 수 있는 도구
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 4. 알고리즘 -->
+                    <div id="section-algorithm" class="landing-block">
+                        <h2 class="section-title">[Algorithm]</h2>
+                        <div class="algo-container">
+
+                            <!-- Search Service -->
+                            <div class="algo-section">
+                                <h3 class="algo-title">검색 서비스</h3>
+                                <div class="algo-search-content">
+                                    <!-- Search Diagram Image -->
+                                    <div class="algo-diagram">
+                                        <img src="sources/algo_search.png" alt="검색 서비스 알고리즘 다이어그램"
+                                            onerror="this.src='https://via.placeholder.com/1000x400/1a1a24/ffffff?text=검색+서비스+다이어그램+이미지+(algo_search.png)';">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="algo-divider">
+
+                            <!-- Recommendation Service -->
+                            <div class="algo-section">
+                                <h3 class="algo-title">추천 서비스</h3>
+                                <div class="algo-recommend-header">
+                                    🤖 XGBoost 기반 주가 예측 모델
+                                </div>
+                                <div class="algo-grid">
+                                    <!-- Column 1 -->
+                                    <div class="algo-card" style="justify-content: space-between;">
+                                        <h4>Feature Engineering</h4>
+                                        <div class="algo-card-content">
+                                            <p>최근 주가의</p>
+                                            <ul>
+                                                <li>이동평균선 이격도(SMA Dist),</li>
+                                                <li>거래량 비율(Volume Ratio),</li>
+                                                <li>수익률(ROC), RSI 등</li>
+                                            </ul>
+                                            <p>핵심 기술적 지표의 정형 데이터를<br>Feature로 변환</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Column 2 (Two smaller cards vertically) -->
+                                    <div class="algo-col-stacked">
+                                        <div class="algo-card">
+                                            <h4>Binary Classification</h4>
+                                            <div class="algo-card-content">
+                                                <p>"향후 1주일 내 주가가 7% 이상<br>상승할 것인가?" 를 예측하는<br>이진 분류(Binary
+                                                    Classification)<br>문제로 모델링</p>
+                                            </div>
+                                        </div>
+                                        <div class="algo-card">
+                                            <h4>Probability-Driven</h4>
+                                            <div class="algo-card-content">
+                                                <p>단순 가격 예측이 아닌<br>'상승 확률 기반 추천' 구조로 설계</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Column 3 -->
+                                    <div class="algo-card" style="justify-content: space-between;">
+                                        <h4>Risk Mitigation</h4>
+                                        <div class="algo-card-content">
+                                            <p>5달러 미만 동전주 및<br>거래 정지 위험 종목을<br>사전 필터링하여 실사용 안정성 강화</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="links-section" style="margin-top: 2rem;">
+                    <a href="https://drs-recommend-service-405087545852.asia-northeast3.run.app/" target="_blank"
+                        class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Try Demo</a>
+                    <a href="https://github.com/chomyeongjin/DRS_Recommend.git" target="_blank"
+                        class="btn btn-secondary"><i class="fa-brands fa-github"></i> Source Code</a>
+                </div>
+            </section>
+
+            <!-- Section 2: Team Members -->
+            <section id="team" class="content-section">
+                <div class="hero-section">
+                    <h1 class="hero-title">Team Members</h1>
+                </div>
+
+                <div class="team-grid">
+                    <!-- Member 1 -->
+                    <div class="team-card glass-panel">
+                        <div class="member-photo placeholder-img circular">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <h2 class="member-name">강지호</h2>
+                        <h4 class="member-role">Backend</h4>
+                        <p class="member-desc">
+                            홍익대학교 컴퓨터공학과
+                        </p>
+                        <div class="member-links">
+                            <a href="#" class="icon-link" target="_blank"><i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="team-card glass-panel">
+                        <div class="member-photo circular" style="overflow: hidden;">
+                            <img src="sources/mj_profile.jpg" alt="조명진 프로필"
+                                onerror="this.src='https://via.placeholder.com/120/1a1a24/ffffff?text=조명진';">
+                        </div>
+                        <h2 class="member-name">조명진</h2>
+                        <h4 class="member-role">Frontend / UX Design</h4>
+                        <p class="member-desc">
+                            홍익대학교 도예·유리과 / 컴퓨터공학과
+                        </p>
+                        <div class="member-links">
+                            <a href="https://github.com/chomyeongjin" class="icon-link" target="_blank"><i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Introduction Video -->
+            <section id="intro" class="content-section">
+                <div class="hero-section">
+                    <h1 class="hero-title">Introduction</h1>
+                    <p class="hero-subtitle">프로젝트 시연 및 소개 영상을 확인해보세요.</p>
+                </div>
+
+                <div class="video-container glass-panel">
+                    <div class="video-placeholder">
+                        <i class="fa-brands fa-youtube"
+                            style="font-size: 4rem; color: #ff0000; margin-bottom: 1rem;"></i>
+                        <p>Video Placeholder (16:9)</p>
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">Youtube iframe 또는 비디오 태그 삽입 공간</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
