@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing Stocks</title>
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Top Header & Navigation -->
+        <header class="top-header">
+            <h1 class="top-title">Drawing Stocks</h1>
+            <nav class="navbar">
+                <div class="nav-links">
+                    <button class="nav-item active" data-target="home">Home</button>
+                    <button class="nav-item" data-target="intro">Introduction <i class="fa-solid fa-play"
+                            style="font-size: 0.7em; margin-left: 4px;"></i></button>
+                    <button class="nav-item" data-target="team">Team Members</button>
+                </div>
+                <div class="lang-toggle" style="margin-left: 1.5rem; display: flex; gap: 0.5rem;">
+                    <a href="index.html" class="btn btn-secondary"
+                        style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">KR</a>
+                    <a href="index_en.html" class="btn btn-primary"
+                        style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">EN</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Section 1: Home (Project Overview) -->
+            <section id="home" class="content-section active fade-in">
+
+                <!-- Hero Banner -->
+                <div class="hero-banner">
+                    <div class="hero-text">
+                        <span class="badge"><i class="fa-solid fa-sparkles"></i> Chart-based Stock Service</span>
+                        <h2 class="hero-main-title">
+                            The chart in your mind,<br>
+                            Now find it by <span class="highlight">drawing</span> it yourself
+                        </h2>
+                        <p class="hero-subtitle">
+                            If financial statements and corporate analysis tell you <strong>'which'</strong> stock to
+                            buy,<br>
+                            chart analysis tells you the exact timing of <strong>'when'</strong> to buy and sell.
+                        </p>
+                        <div class="hero-action" style="margin-top: 1rem;">
+                            <a href="https://drs-recommend-service-405087545852.asia-northeast3.run.app/"
+                                target="_blank" rel="noopener noreferrer" class="btn btn-primary"
+                                style="padding: 1rem 2rem; font-size: 1.1rem; border-radius: 30px;">
+                                <i class="fa-solid fa-paper-plane"></i> Go to DRS Service
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-interactive">
+                        <div class="sketch-card glass-panel-light">
+                            <div class="sketch-header">
+                                <span class="sketch-title"><i class="fa-solid fa-pen-fancy"></i> Draw Expected
+                                    Chart</span>
+                                <button id="clearSketchBtn" class="btn-icon" title="Clear"><i
+                                        class="fa-solid fa-rotate-right"></i></button>
+                            </div>
+                            <div class="canvas-container">
+                                <canvas id="sketchPad" width="360" height="240"></canvas>
+                                <div class="canvas-placeholder" id="canvasPlaceholder">Click and drag with your mouse to
+                                    draw</div>
+                            </div>
+                            <div class="sketch-footer">
+                                <button id="searchSketchBtn" class="btn btn-primary w-100">
+                                    <i class="fa-solid fa-magnifying-glass"></i> Search Similar Charts
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation for Landing Page -->
+                <div class="landing-nav">
+                    <button class="nav-pill"
+                        onclick="document.getElementById('section-features').scrollIntoView({behavior: 'smooth', block: 'start'})"><i
+                            class="fa-solid fa-star"></i> Key Features</button>
+                    <button class="nav-pill"
+                        onclick="document.getElementById('section-background').scrollIntoView({behavior: 'smooth', block: 'start'})"><i
+                            class="fa-solid fa-lightbulb"></i> Background</button>
+                    <button class="nav-pill"
+                        onclick="document.getElementById('section-usage').scrollIntoView({behavior: 'smooth', block: 'start'})"><i
+                            class="fa-solid fa-users"></i> How to Use</button>
+                    <button class="nav-pill"
+                        onclick="document.getElementById('section-algorithm').scrollIntoView({behavior: 'smooth', block: 'start'})"><i
+                            class="fa-solid fa-microchip"></i> Algorithm</button>
+                </div>
+
+                <div class="landing-content">
+                    <!-- 1. 기능 소개 -->
+                    <div id="section-features" class="landing-block">
+                        <div class="gallery-section">
+                            <h2 class="section-title">[Features]</h2>
+                            <div class="feature-grid">
+                                <div class="feature-item">
+                                    <div class="feature-image">
+                                        <!-- User should place feature1.png here -->
+                                        <img src="sources/feature1.png" alt="Feature 1 Image">
+                                    </div>
+                                    <div class="feature-text">
+                                        <h3>Feature 1.</h3>
+                                        <p>A feature that allows users to directly sketch a desired stock price
+                                            pattern,<br>analyzes it, and searches for stocks with similar trends</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-image">
+                                        <!-- User should place feature2.png here -->
+                                        <img src="sources/feature2.png" alt="Feature 2 Image">
+                                    </div>
+                                    <div class="feature-text">
+                                        <h3>Feature 2.</h3>
+                                        <p>A feature where a machine learning model learns stock charts and technical
+                                            indicators, automatically recommending stocks expected to have short-term
+                                            upward momentum</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. 제작 배경 -->
+                    <div id="section-background" class="landing-block">
+                        <h2 class="section-title">[Background]</h2>
+                        <div class="background-container">
+                            <div class="background-top">
+                                <!-- Left: Personas -->
+                                <div class="bg-personas">
+                                    <div class="bg-persona">
+                                        <div class="persona-info">
+                                            <div class="persona-icon">🙍‍♀️</div>
+                                            <div class="persona-label">New to Stocks</div>
+                                        </div>
+                                        <div class="speech-bubble">
+                                            <strong>Prob:</strong><br>
+                                            No knowledge on when to buy, or if I bought it right...
+                                        </div>
+                                    </div>
+                                    <div class="bg-persona">
+                                        <div class="persona-info">
+                                            <div class="persona-icon">🙍‍♂️</div>
+                                            <div class="persona-label">Chart-based<br>Trading</div>
+                                        </div>
+                                        <div class="speech-bubble">
+                                            <strong>Prob:</strong><br>
+                                            Have to spend hours every weekend searching for<br>stocks with the desired
+                                            chart
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Center: Arrow -->
+                                <div class="bg-arrow">
+                                    <i class="fa-solid fa-arrow-right-long"></i>
+                                </div>
+
+                                <!-- Right: Questions -->
+                                <div class="bg-questions">
+                                    <p>1. <strong>Even without knowing technical
+                                            indicators,</strong><br>&nbsp;&nbsp;&nbsp;can't we grasp the trend just by
+                                        intuitive shape?</p>
+                                    <p>2. <strong>Without looking at the stock charts of all items
+                                            every<br>&nbsp;&nbsp;&nbsp;
+                                            time,</strong>&nbsp;can't we invest while saving time?</p>
+                                    <p>3. <strong>Even amidst overflowing
+                                            information,</strong><br>&nbsp;&nbsp;&nbsp;isn't there an easy way for
+                                        beginners to invest in stocks?</p>
+                                </div>
+                            </div>
+
+                            <!-- Bottom: Solution -->
+                            <div class="bg-solution">
+                                <h3>Solution:</h3>
+                                <p>Let's utilize the most intuitive language, the <span
+                                        class="highlight-text">chart</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. 활용 방안 -->
+                    <div id="section-usage" class="landing-block">
+                        <h2 class="section-title">[How to Use]</h2>
+                        <div class="usage-container">
+
+                            <!-- Persona 1: Value Investor -->
+                            <div class="usage-persona-block">
+                                <div class="usage-header">
+                                    <div class="usage-icon">🕵️‍♂️</div>
+                                    <h3 class="usage-title">Value Investor</h3>
+                                </div>
+                                <div class="usage-steps">
+                                    <div class="usage-step">
+                                        <div class="usage-image">
+                                            <img src="sources/usage_value1.png" alt="Value Investor Step 1"
+                                                onerror="this.src='https://via.placeholder.com/600x300/1a1a24/ffffff?text=Value+Investor+Step1';">
+                                        </div>
+                                        <div class="usage-desc">
+                                            <div class="step-label">step 1.</div>
+                                            <p>User searches for a line that dipped sharply <br>and crawls along the
+                                                bottom
+                                                on the sketch screen<br>(= A chart where the price was high before but
+                                                has dropped significantly now)</p>
+                                        </div>
+                                    </div>
+                                    <div class="usage-step">
+                                        <div class="usage-image">
+                                            <img src="sources/usage_value2.png" alt="Value Investor Step 2"
+                                                onerror="this.src='https://via.placeholder.com/600x300/1a1a24/ffffff?text=Value+Investor+Step2';">
+                                        </div>
+                                        <div class="usage-desc">
+                                            <div class="step-label">step 2.</div>
+                                            <p>User performs financial and corporate analysis only on the filtered
+                                                stocks</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="usage-summary">
+                                    💡 A primary filtering tool that saves effort
+                                </div>
+                            </div>
+
+                            <hr class="usage-divider">
+
+                            <!-- Persona 2: Beginner Investor -->
+                            <div class="usage-persona-block">
+                                <div class="usage-header">
+                                    <div class="usage-icon">🧒</div>
+                                    <h3 class="usage-title">Beginner Investor</h3>
+                                </div>
+                                <div class="usage-steps">
+                                    <div class="usage-step">
+                                        <div class="usage-image">
+                                            <img src="sources/usage_beginner1.png" alt="Beginner Investor Step 1"
+                                                onerror="this.src='https://via.placeholder.com/600x300/1a1a24/ffffff?text=Beginner+Investor+Step1';">
+                                        </div>
+                                        <div class="usage-desc">
+                                            <div class="step-label">1.</div>
+                                            <p>Beginners can visually learn which chart shapes have a high probability
+                                                of rising<br>by looking at the reasons and charts of recommended stocks
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="usage-step">
+                                        <div class="usage-image">
+                                            <img src="sources/usage_beginner2.png" alt="Beginner Investor Step 2"
+                                                onerror="this.src='https://via.placeholder.com/600x300/1a1a24/ffffff?text=Beginner+Investor+Step2';">
+                                        </div>
+                                        <div class="usage-desc">
+                                            <div class="step-label">2.</div>
+                                            <p>By sketching themselves, they can learn market trends by visually
+                                                checking <br>the results of how stocks with similar shapes in the past
+                                                moved
+                                                afterwards</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="usage-summary">
+                                    💡 A tool to visually learn and easily approach stocks
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 4. 알고리즘 -->
+                    <div id="section-algorithm" class="landing-block">
+                        <h2 class="section-title">[Algorithm]</h2>
+                        <div class="algo-container">
+
+                            <!-- Search Service -->
+                            <div class="algo-section">
+                                <h3 class="algo-title">Search Service</h3>
+                                <div class="algo-search-content">
+                                    <!-- Search Diagram Image -->
+                                    <div class="algo-diagram">
+                                        <img src="sources/algo_search.png" alt="Search Service Algorithm Diagram"
+                                            onerror="this.src='https://via.placeholder.com/1000x400/1a1a24/ffffff?text=Search+Service+Diagram+(algo_search.png)';">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="algo-divider">
+
+                            <!-- Recommendation Service -->
+                            <div class="algo-section">
+                                <h3 class="algo-title">Recommendation Service</h3>
+                                <div class="algo-recommend-header">
+                                    🤖 XGBoost-based Stock Price Prediction Model
+                                </div>
+                                <div class="algo-grid">
+                                    <!-- Column 1 -->
+                                    <div class="algo-card" style="justify-content: space-between;">
+                                        <h4>Feature Engineering</h4>
+                                        <div class="algo-card-content">
+                                            <p>Recent stock price's</p>
+                                            <ul>
+                                                <li>Moving Average Disparity (SMA Dist),</li>
+                                                <li>Volume Ratio,</li>
+                                                <li>Rate of Change (ROC), RSI, etc.</li>
+                                            </ul>
+                                            <p>Converts structured data of core technical indicators into Features
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Column 2 (Two smaller cards vertically) -->
+                                    <div class="algo-col-stacked">
+                                        <div class="algo-card">
+                                            <h4>Binary Classification</h4>
+                                            <div class="algo-card-content">
+                                                <p>Modeled as a Binary Classification problem predicting<br>"Will the
+                                                    stock price rise more than 7%<br>within the next week?"</p>
+                                            </div>
+                                        </div>
+                                        <div class="algo-card">
+                                            <h4>Probability-Driven</h4>
+                                            <div class="algo-card-content">
+                                                <p>Designed as a 'probability-of-rise based recommendation'
+                                                    structure<br>rather than simple price prediction</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Column 3 -->
+                                    <div class="algo-card" style="justify-content: space-between;">
+                                        <h4>Risk Mitigation</h4>
+                                        <div class="algo-card-content">
+                                            <p>Enhances practical stability by pre-filtering<br>penny stocks under $5
+                                                and<br>stocks at risk of trading suspension</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="links-section" style="margin-top: 2rem;">
+                    <a href="https://drs-recommend-service-405087545852.asia-northeast3.run.app/" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Try
+                        Demo</a>
+                    <a href="https://github.com/chomyeongjin/DRS_Recommend.git" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-secondary"><i class="fa-brands fa-github"></i> Source
+                        Code</a>
+                </div>
+            </section>
+
+            <!-- Section 2: Team Members -->
+            <section id="team" class="content-section">
+                <div class="hero-section">
+                    <h1 class="hero-title">Team Members</h1>
+                </div>
+
+                <div class="team-grid">
+                    <!-- Member 1 -->
+                    <div class="team-card glass-panel">
+                        <div class="member-photo circular" style="overflow: hidden;">
+                            <img src="sources/jh_profile.jpeg" alt="Jiho Kang Profile"
+                                onerror="this.src='https://via.placeholder.com/120/1a1a24/ffffff?text=Jiho+Kang';">
+                        </div>
+                        <h2 class="member-name">Jiho Kang</h2>
+                        <h4 class="member-role">Backend</h4>
+                        <p class="member-desc">
+                            Hongik University<br>Computer Engineering
+                        </p>
+                        <div class="member-links">
+                            <a href="https://github.com/jihodoo" class="icon-link" target="_blank"
+                                rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="team-card glass-panel">
+                        <div class="member-photo circular" style="overflow: hidden;">
+                            <img src="sources/mj_profile.jpg" alt="Myeongjin Cho Profile"
+                                onerror="this.src='https://via.placeholder.com/120/1a1a24/ffffff?text=Myeongjin+Cho';">
+                        </div>
+                        <h2 class="member-name">Myeongjin Cho</h2>
+                        <h4 class="member-role">Frontend / UX Design</h4>
+                        <p class="member-desc">
+                            Hongik University<br>Ceramics and Glass <br>/ Computer Engineering
+                        </p>
+                        <div class="member-links">
+                            <a href="https://github.com/chomyeongjin" class="icon-link" target="_blank"
+                                rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Introduction Video -->
+            <section id="intro" class="content-section">
+                <div class="hero-section">
+                    <h1 class="hero-title">Introduction</h1>
+                    <p class="hero-subtitle">Check out the project demonstration and introduction video.</p>
+                </div>
+
+                <div class="video-container glass-panel">
+                    <iframe src="https://drive.google.com/file/d/1Y7pdUyQ06gBOn8IAisMS-nYbjqGHcufx/preview" width="100%"
+                        style="aspect-ratio: 16 / 9; border: none; border-radius: 16px;" allow="autoplay"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

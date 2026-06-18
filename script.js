@@ -100,7 +100,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const searchBtn = document.getElementById('searchSketchBtn');
         if (searchBtn) {
             searchBtn.addEventListener('click', () => {
-                if (!hasDrawn) return alert('먼저 캔버스에 차트 흐름을 그려주세요!');
+                if (!hasDrawn) {
+                    const isEn = document.documentElement.lang === 'en';
+                    return alert(isEn ? 'Please draw a chart flow on the canvas first!' : '먼저 캔버스에 차트 흐름을 그려주세요!');
+                }
 
                 // Create floating image
                 const dataUrl = canvas.toDataURL('image/png');
